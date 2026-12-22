@@ -31,11 +31,6 @@ const About = () => {
       </p>
 
       <p className="my-3 text-secondary">
-        I firmly believe that the best results are achieved when diverse talents
-        come together to tackle complex problems.
-      </p>
-
-      <p className="my-3 text-secondary">
         When I’m not deep in code, you’ll usually find me with a <em>Book</em>{' '}
         in hand, getting lost in a great story. And when I need to clear my
         head, nothing beats hitting the open road on my <em>Bike</em>. There’s
