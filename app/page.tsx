@@ -23,8 +23,8 @@ const About = () => {
   return (
     <section>
       <p className="my-3 text-secondary">
-        Developer with a passion for crafting exceptional{' '}
-        <em>Web-based Products</em>. <br />
+        A curious mind with a passion for building exceptional{' '}
+        <em>Software products</em>. <br />
         Building software has been a wild ride with plenty of ups and downs. I
         get a real kick out of taking raw ideas and turning them into something
         that works well and makes sense for the people using it.
