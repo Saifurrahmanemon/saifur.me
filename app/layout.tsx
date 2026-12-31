@@ -13,7 +13,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const title = 'Saifur Rahman Emon';
 const description =
-  'Software Engineer with an immense love for Programming, Books, Bike.';
+  'Software Engineer. Crafting tools with care.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${domain}`),
@@ -58,7 +58,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
     >
-      <body>
+      <body className="bg-white dark:bg-black text-primary antialiased">
         <Providers>
           <NavMenu />
           <main className="relative app-container sm-content-pt min-h-[calc(100vh-130px)] mb-20 sm:mb-auto">
