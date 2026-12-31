@@ -8,12 +8,15 @@ import { EyeIcon } from './components/static-icons';
 
 const ReachMe = () => {
   return (
-    <section className="mt-10 mb-10 text-sm md:mt-20 text-secondary">
+    <section className="mt-20 text-sm text-secondary">
       <p>
-        Reach me at:{' '}
-        <em className="underline cursor-pointer">
-          <a href="mailto: saifemon789@gmail.com">saifemon789@gmail.com</a>
-        </em>
+        Reach me at{' '}
+        <a
+          href="mailto:saifemon789@gmail.com"
+          className="underline underline-offset-4 hover:text-primary transition-colors"
+        >
+          saifemon789@gmail.com
+        </a>
       </p>
     </section>
   );
@@ -21,22 +24,15 @@ const ReachMe = () => {
 
 const About = () => {
   return (
-    <section>
-      <p className="my-3 text-secondary">
-        A curious mind with a passion for building exceptional{' '}
-        <em>Software products</em>. <br />
-        Building software has been a wild ride with plenty of ups and downs. I
-        get a real kick out of taking raw ideas and turning them into something
-        that works well and makes sense for the people using it.
+    <section className="space-y-5 text-lg leading-relaxed text-secondary max-w-xl">
+      <p>
+        Crafting software that feels inevitable.
       </p>
-
-      <p className="my-3 text-secondary">
-        When I’m not deep in code, you’ll usually find me with a <em>Book</em>{' '}
-        in hand, getting lost in a great story. And when I need to clear my
-        head, nothing beats hitting the open road on my <em>Bike</em>. There’s
-        something about the wind in my face and the world rushing by that just
-        feels freeing. Whether I’m cruising scenic trails or discovering new
-        paths, riding helps me disconnect, recharge, and feel completely alive.
+      <p>
+        A practice of care—turning raw ideas into tools that quietly earn their place.
+      </p>
+      <p>
+        Elsewhere: the depth of books, the clarity of open roads.
       </p>
     </section>
   );
@@ -52,37 +48,38 @@ const RecentWritings = async () => {
   const getViews = await getAllWritingsViews(recent);
 
   return (
-    <section className="text-secondary">
-      <p className="mt-10 mb-1">Recent Writings </p>
-      {recent.map((writing) => (
-        <Link href={`/writing/${writing.slug}`} key={writing.slug}>
-          <div className="px-2 py-3 transition-all rounded-lg cursor-pointer hover:bg-primary">
-            <span className="text-primary text-underline-gradient">
-              {writing.metadata.title}
-            </span>
-            <div className=""></div>
-            <div className="flex items-center justify-start gap-2 text-xs text-secondary">
-              <span className="flex items-center gap-1">
-                {formatDate(writing.metadata.publishedAt)}
+    <section className="mt-16 text-secondary">
+      <p className="mb-4 text-sm uppercase tracking-wider text-secondary/70">
+        Recent Writings
+      </p>
+      <div className="space-y-1">
+        {recent.map((writing) => (
+          <Link href={`/writing/${writing.slug}`} key={writing.slug}>
+            <div className="group py-3 -mx-2 px-2 rounded-md transition-colors hover:bg-primary/5">
+              <span className="text-primary group-hover:underline underline-offset-4">
+                {writing.metadata.title}
               </span>
-              <span className="flex items-end gap-1">
-                <EyeIcon />{' '}
-                {formatNumber(writing.slug, getViews, {
-                  notation: 'compact'
-                })}{' '}
-                views
-              </span>
+              <div className="flex items-center gap-3 mt-1 text-xs text-secondary/80">
+                <span>{formatDate(writing.metadata.publishedAt)}</span>
+                <span className="flex items-center gap-1">
+                  <EyeIcon />
+                  {formatNumber(writing.slug, getViews, {
+                    notation: 'compact'
+                  })}{' '}
+                  views
+                </span>
+              </div>
             </div>
-          </div>
-        </Link>
-      ))}
+          </Link>
+        ))}
+      </div>
     </section>
   );
 };
 
 const Page = () => {
   return (
-    <main className="mx-4">
+    <main className="px-4 sm:px-0">
       <HeroSection />
       <About />
       <RecentWritings />

@@ -4,7 +4,7 @@
 
 @layer utilities {
   .app-max-w {
-    @apply max-w-2xl mx-auto;
+    @apply max-w-2xl mx-auto px-4 sm:px-6;
   }
   .app-container {
     @apply max-w-2xl mx-auto;
@@ -38,7 +38,7 @@
   }
 
   .text-secondary {
-    @apply text-gray-600 dark:text-gray-300;
+    @apply text-neutral-600 dark:text-neutral-400;
   }
 
   .text-inverse {
@@ -54,7 +54,7 @@
   }
 
   .sm-content-pt {
-    @apply pt-16 sm:pt-1;
+    @apply pt-20 sm:pt-8;
   }
   .text-hover-primary {
     @apply hover:text-neutral-800 dark:hover:text-neutral-200;
